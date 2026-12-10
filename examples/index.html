@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DCDAD 架构图示例</title><link rel="stylesheet" href="../assets/diagram.css"><script defer src="../assets/diagram.js"></script><style>body{max-width:940px;margin:24px auto;padding:0 18px;font-family:system-ui,sans-serif;color:#263341}h2{margin-top:32px}p{line-height:1.6}</style></head><body><h1>领域契约驱动研发 · 六类图</h1><p>示例采用笔计算模块，旨在展示图例，不代表已验证的缠论算法。图全部由 Agent 生成 HTML；没有编辑器。</p>
+<h2>1. 概念关系图</h2><diagram-canvas label="1. 概念关系图" width="760" height="235">
+<d-node id="c1" kind="concept" x="30" y="75" w="150" h="60" label="分型" ></d-node>
+<d-node id="c2" kind="core-concept" x="305" y="75" w="150" h="60" label="笔" ></d-node>
+<d-node id="c3" kind="concept" x="580" y="75" w="150" h="60" label="线段" ></d-node>
+<d-edge from="c1" to="c2" kind="relation" label="合法连接构成" ></d-edge>
+<d-edge from="c2" to="c3" kind="relation" label="组合形成" ></d-edge>
+</diagram-canvas>
+<h2>2. 模块图</h2><diagram-canvas label="2. 模块图" width="760" height="235">
+<d-node id="m1" kind="component" x="30" y="80" w="175" h="65" label="分型模块" ></d-node>
+<d-node id="m2" kind="component" x="295" y="80" w="175" h="65" label="笔模块" ></d-node>
+<d-node id="m3" kind="component" x="560" y="80" w="175" h="65" label="线段模块" ></d-node>
+<d-edge from="m2" to="m1" kind="dependency" label="依赖" ></d-edge>
+<d-edge from="m3" to="m2" kind="dependency" label="依赖" ></d-edge>
+</diagram-canvas>
+<h2>3. 输入输出契约图</h2><diagram-canvas label="3. 输入输出契约图" width="760" height="240">
+<d-node id="i1" kind="input" x="20" y="80" w="160" h="65" label="Fractal + Evidence" ></d-node>
+<d-node id="i2" kind="module" x="300" y="75" w="160" h="75" label="笔计算" ></d-node>
+<d-node id="i3" kind="output" x="580" y="80" w="160" h="65" label="Stroke + Event" ></d-node>
+<d-edge from="i1" to="i2" kind="flow" label="输入" ></d-edge>
+<d-edge from="i2" to="i3" kind="flow" label="输出" ></d-edge>
+</diagram-canvas>
+<h2>4. 领域对象图</h2><diagram-canvas label="4. 领域对象图" width="760" height="300">
+<d-node id="o1" kind="entity" x="30" y="80" w="200" h="100" label="Stroke" fields="id: ID|status: State|revision: int"></d-node>
+<d-node id="o2" kind="entity" x="530" y="30" w="200" h="85" label="Fractal" fields="id: ID|price: Decimal"></d-node>
+<d-node id="o3" kind="entity" x="530" y="185" w="200" h="85" label="StrokeEvent" fields="reason: Rule|revision: int"></d-node>
+<d-edge from="o1" to="o2" kind="association" label="引用端点" from-card="0..*" to-card="2"></d-edge>
+<d-edge from="o1" to="o3" kind="association" label="记录状态变化" from-card="1" to-card="0..*"></d-edge>
+</diagram-canvas>
+<h2>5. 状态图</h2><diagram-canvas label="5. 状态图" width="760" height="280">
+<d-node id="s0" kind="initial" x="35" y="130" w="18" h="18" label="" ></d-node>
+<d-node id="s1" kind="state" x="190" y="110" w="170" h="60" label="CANDIDATE" ></d-node>
+<d-node id="s2" kind="state" x="550" y="30" w="170" h="60" label="CONFIRMED" ></d-node>
+<d-node id="s3" kind="state" x="550" y="190" w="170" h="60" label="INVALIDATED" ></d-node>
+<d-edge from="s0" to="s1" kind="transition" label="创建" ></d-edge>
+<d-edge from="s1" to="s2" kind="transition" label="满足确认条件" ></d-edge>
+<d-edge from="s1" to="s3" kind="transition" label="候选失效" ></d-edge>
+<d-edge from="s1" to="s1" kind="transition" label="端点更新" via="220,35 330,35" label-x="275" label-y="20"></d-edge>
+</diagram-canvas>
+<h2>6. 数据流图</h2><diagram-canvas label="6. 数据流图" width="760" height="320">
+<d-node id="f1" kind="external" x="20" y="130" w="150" h="60" label="分型模块" ></d-node>
+<d-node id="f2" kind="process" x="285" y="130" w="160" h="60" label="笔计算" ></d-node>
+<d-node id="f3" kind="datastore" x="575" y="25" w="160" h="50" label="笔状态存储" ></d-node>
+<d-node id="f4" kind="datastore" x="575" y="135" w="160" h="50" label="领域事件记录" ></d-node>
+<d-node id="f5" kind="external" x="575" y="245" w="160" h="50" label="线段模块" ></d-node>
+<d-edge from="f1" to="f2" kind="flow" label="区间及分型" ></d-edge>
+<d-edge from="f2" to="f3" kind="flow" label="Stroke" ></d-edge>
+<d-edge from="f2" to="f4" kind="flow" label="Event" ></d-edge>
+<d-edge from="f2" to="f5" kind="flow" label="StrokeEvent" ></d-edge>
+</diagram-canvas>
+</body></html>

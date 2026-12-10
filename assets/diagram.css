@@ -1,0 +1,16 @@
+/* DCDAD v0.1 — reusable diagram legend, no editor */
+diagram-canvas{display:block;margin:1rem 0;--ink:#263341;--paper:#fff;--soft:#eaf1f7;--muted:#64748b;font-family:system-ui,"Microsoft YaHei","Noto Sans SC",sans-serif}
+diagram-canvas>d-node,diagram-canvas>d-edge{display:none}
+diagram-canvas>svg{display:block;width:100%;height:auto;background:var(--paper);border:1px solid #d6dee6;border-radius:6px}
+diagram-canvas .shape{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+diagram-canvas .soft{fill:var(--soft)}
+diagram-canvas .solid{fill:var(--ink)}
+diagram-canvas .boundary{fill:none;stroke:var(--muted);stroke-dasharray:6 4}
+diagram-canvas .line{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+diagram-canvas .dash{stroke-dasharray:6 4}
+diagram-canvas text{fill:var(--ink);font-size:14px;text-anchor:middle;dominant-baseline:central}
+diagram-canvas .title{font-weight:600}
+diagram-canvas .field{text-anchor:start;font-size:12px}
+diagram-canvas .label,diagram-canvas .cardinality{font-size:12px;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+diagram-canvas .cardinality{font-size:11px;stroke-width:4px}
+diagram-canvas .error{padding:12px;border:1px solid #b91c1c;color:#991b1b;white-space:pre-wrap}
