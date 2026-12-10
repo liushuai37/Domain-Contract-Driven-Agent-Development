@@ -4,7 +4,7 @@
 
 查同一笔支付的三处记录。**支付单已成功，钱包余额从 150 元变成 50 元，扣款流水只有一条，金额为 100 元。** 再提交一次相同请求，这三个结果都应该保持不变。
 
-[查看六类架构图](index.html) · [返回模块契约模板](../references/module-contract.md)
+[查看六类架构图](index.html) · [查看请求、SQL 与日志验收示例](payment-acceptance.md) · [返回模块契约模板](../references/module-contract.md)
 
 ## 1. 谁负责扣款
 
