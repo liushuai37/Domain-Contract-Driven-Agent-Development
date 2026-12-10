@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="../assets/diagram.css">
 <script defer src="../assets/diagram.js"></script>
 <diagram-canvas width="600" height="180" label="概念关系图">
-  <d-node id="a" kind="concept" x="20" y="55" w="150" h="60" label="分型"></d-node>
-  <d-node id="b" kind="concept" x="420" y="55" w="150" h="60" label="笔"></d-node>
-  <d-edge from="a" to="b" kind="relation" label="合法连接构成"></d-edge>
+  <d-node id="a" kind="concept" x="20" y="55" w="150" h="60" label="商户订单"></d-node>
+  <d-node id="b" kind="concept" x="420" y="55" w="150" h="60" label="支付单"></d-node>
+  <d-edge from="a" to="b" kind="relation" label="对应"></d-edge>
 </diagram-canvas>
 ```
 

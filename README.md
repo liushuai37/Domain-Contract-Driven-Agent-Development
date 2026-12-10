@@ -19,8 +19,8 @@
 - [模块契约与验收模板](references/module-contract.md)
 - [图例规范与组件 API](references/diagram-standard.md)
 - [H5 组件 JS](assets/diagram.js) / [CSS](assets/diagram.css)
-- [六类图的完整示例](examples/index.html)（克隆后在浏览器打开）
-- [模块设计示例](examples/stroke-module.md)
+- [第三方支付扣款示例](examples/payment-debit.md)（用一笔 100 元支付说明契约、日志和验收）
+- [同一笔支付的六类架构图](examples/index.html)（克隆后在浏览器打开）
 - [浏览器自检](tests/browser.html)
 
 ## 原则
