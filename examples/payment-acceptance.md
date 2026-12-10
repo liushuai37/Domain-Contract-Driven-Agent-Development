@@ -1,6 +1,6 @@
 # 支付扣款验收演示
 
-本例将[支付扣款契约](payment-debit.md)展开为验收操作。参照[验收手册模板](../references/module-acceptance.md)和[场景构造 Skill](../assets/scenario-construction/SKILL.md)使用。
+本例将[支付扣款契约](payment-debit.md)展开为模块级验收操作。这里假定目标支付扣款能力对外提供 API、无独立业务页面；面向商户的完整系统及页面功能验收参见[系统级与页面示例](payment-system-acceptance.md)。参照[验收手册模板](../references/module-acceptance.md)和[场景构造 Skill](../assets/scenario-construction/SKILL.md)使用。
 
 **这是未执行的教学案例。本仓库没有支付服务、数据库或故障注入设施。** 下文的 URL、接口、表名、字段和配置名均是假设映射，不能据此认定真实项目存在这些设施。接入项目后，先替换并验证映射，再运行；未绑定的入口列为缺口。
 
