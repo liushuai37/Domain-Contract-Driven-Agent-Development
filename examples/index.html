@@ -10,18 +10,15 @@
     body { max-width: 940px; margin: 34px auto; padding: 0 18px; font-family: system-ui, sans-serif; color: #263341; }
     h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 10px; }
     h2 { margin: 26px 0 6px; font-size: 1.25rem; }
-    p { margin: 0 0 8px; line-height: 1.65; }
     .scroll { overflow-x: auto; }
     diagram-canvas { min-width: 660px; margin: 8px 0; }
     diagram-canvas > svg { box-sizing: border-box; }
   </style>
 </head>
 <body>
-  <h1>一笔 100 元的第三方支付扣款</h1>
-  <p>用户用钱包付款，余额从 150 元变成 50 元。下面用六张图说明谁发起支付、谁扣款，以及如何核实只扣了一次。</p>
+  <h1>第三方支付扣款 · 六类架构图</h1>
   <section>
     <h2>1. 概念关系图</h2>
-    <p>用户付了 100 元，商户订单、支付单和扣款流水怎样对应？</p>
     <div class="scroll">
       <diagram-canvas label="1. 概念关系图" width="760" height="148">
         <d-node id="c1" kind="concept" x="20" y="42" w="172" h="64" label="商户订单 O1001"></d-node>
@@ -35,7 +32,6 @@
 
   <section>
     <h2>2. 模块图</h2>
-    <p>商户发起支付，支付模块管理支付单，钱包模块负责扣款和记账。</p>
     <div class="scroll">
       <diagram-canvas label="2. 模块图" width="760" height="148">
         <d-node id="m1" kind="component" x="20" y="42" w="167" h="64" label="商户系统"></d-node>
@@ -49,7 +45,6 @@
 
   <section>
     <h2>3. 输入输出契约图</h2>
-    <p>商户 M01 为订单 O1001 请求从钱包 W01 扣款 100 元。金额用整数分传入。</p>
     <div class="scroll">
       <diagram-canvas label="3. 输入输出契约图" width="760" height="148">
         <d-node id="i1" kind="input" x="16" y="42" w="214" h="64" label="M01 / O1001 / W01 / 10000 分"></d-node>
@@ -63,7 +58,6 @@
 
   <section>
     <h2>4. 领域对象图</h2>
-    <p>一个钱包可以支付多笔订单。每张支付单只关联一个钱包，成功时有且仅有一条扣款流水。</p>
     <div class="scroll">
       <diagram-canvas label="4. 领域对象图" width="760" height="266">
         <d-node id="o1" kind="entity" x="30" y="72" w="212" h="122" label="支付单" fields="支付单号   P1001|商户 / 订单   M01 / O1001|金额   100 元|状态   成功"></d-node>
@@ -77,7 +71,6 @@
 
   <section>
     <h2>5. 状态图</h2>
-    <p>已发出扣款请求但未收到回执时，支付单保持处理中。用原单号查明结果，再更新状态。</p>
     <div class="scroll">
       <diagram-canvas label="5. 状态图" width="760" height="240">
         <d-node id="s0" kind="initial" x="31" y="111" w="18" h="18" label=""></d-node>
@@ -94,7 +87,6 @@
 
   <section>
     <h2>6. 数据流图</h2>
-    <p>成功后分别查支付单、钱包和流水。确认余额从 150 元变为 50 元，且只有一条 100 元扣款记录。</p>
     <div class="scroll">
       <diagram-canvas label="6. 数据流图" width="760" height="320">
         <d-node id="f1" kind="external" x="20" y="126" w="128" h="68" label="商户系统"></d-node>
