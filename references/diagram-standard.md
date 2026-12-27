@@ -1,26 +1,31 @@
-# 生成和校验架构图
+# 架构图的使用与引用
 
-按需选图。将 [diagram.js](../assets/diagram.js) 和 [diagram.css](../assets/diagram.css) 复制到目标项目文档资源目录，复用已有副本。生成可直接打开的 HTML，使用相对路径。修改时直接编辑节点、连线和坐标。保留文字契约，与图一起版本化。
+图用于表达已确认的设计，按需选择视角；不以图代替文字契约。图与相关文档一起版本化。DCDAD 不限制绘图工具、文件格式或实现方式。
 
-| 图类 | 节点 kind | 连线 kind | 语义 |
+## 图类与语义标记
+
+以下节点和连线标记表达语义，不规定渲染方式；使用其他工具时保持等价含义。
+
+| 图类 | 节点标记 | 连线标记 | 使用场景 |
 |---|---|---|---|
-| 概念图 | concept, core-concept | relation | 名词—动词—名词 |
-| 模块图 | component, interface, boundary | dependency, association | 组件、接口、边界与依赖 |
-| 契约图 | module, input, output | flow | 输入与输出 |
+| 概念图 | concept, core-concept | relation | 统一领域用语、名词—动词—名词关系 |
+| 模块图 | component, interface, boundary | dependency, association | 模块划分、接口、边界与依赖 |
+| 契约图 | module, input, output | flow | 功能的输入与输出 |
 | 领域对象图 | entity, value-object | association, aggregation, composition, inheritance | 对象属性、关系及基数 |
-| 状态图 | initial, state, final | transition | 事件及守卫条件 |
-| DFD | external, process, datastore | flow | 外部实体、处理、存储与数据流 |
+| 状态图 | initial, state, final | transition | 生命周期、事件与守卫条件 |
+| DFD | external, process, datastore | flow | 数据来源、处理、存储与去向 |
 
-## 生成
+- 概念关系能读成主谓宾；普通关联无方向，聚合和组合标明整体，继承指向父类，依赖指向被依赖方。
+- 对象关系标明适用基数；状态转换标明触发事件及守卫条件；数据流标明数据名称、来源和去向；模块边界只分组，不代表调用。
+- 业务因果顺序、提交边界、失败与恢复条件、状态归属和不变量等约束保留在文字契约。
 
-按 [HTML 样本](../examples/index.html) 选取所需的 `diagram-canvas`，保留样式引用和带 `defer` 的脚本。自定义元素必须闭合，节点和连线是画布的直接子元素。显式布局，复用组件渲染，勿另建 SVG 实现、自动布局、编辑器或 DSL。
+## 文档引用
 
-- `diagram-canvas` 设正数逻辑尺寸 `width`、`height`（默认 800×400）及可访问名称 `label`。
-- `d-node` 设全页唯一的 `id`、`kind`、左上角 `x`、`y`、尺寸 `w`、`h`（默认 140×60）和文本 `label`。仅 `initial`、`final`、`boundary` 可省标签。`note` 可用于注释，`boundary` 只分组。圆形节点宽高相等。仅实体和值对象允许 `fields`，用 `|` 分隔属性，最小高度分别为 34 或 49 加属性数乘 16。
-- `d-edge` 的 `from` 和 `to` 指向同一画布的节点。明确 `kind`（默认 `relation`）和关系、事件或数据名称 `label`。用 `from-card`、`to-card` 标基数。用 `via="300,90 300,210"` 指定折点，自环必须设置。用 `label-x`、`label-y` 调整标签中心。
+- 在相关架构或契约条目旁记录图的名称、类型和实际文件链接；使用项目相对路径或明确的可访问地址。一个文件包含多图时，可通过稳定锚点定位具体图。
+- 既有图及节点的稳定标识沿用原值。需要从规则或验收案例定位图中节点时，记录图名、节点标识和相关规则或案例 ID；图不能单独作为验收证据。
+- 示例：`[支付模块图（模块图）](diagrams/payment-modules.html#payment-modules)`（路径仅为示意，交付时替换为实际存在的入口）。
+- 图发生变化时，按[影响分析](change-impact.md)检查相关项目、模块文档及引用是否需要更新；核对图与文字契约一致、引用可访问。
 
-## 核对
+## 可选绘图工具
 
-1. 概念关系能读成主谓宾。普通关联无箭头。聚合与组合的整体在 `from`，继承指向父类，依赖指向被依赖方。核对领域对象基数、状态守卫、数据来源和去向。
-2. 节点和折点均在画布内。检查端点、交叉、标签遮挡和裁切。复杂图按视角拆开，避免混用图例。
-3. 用浏览器打开目标 HTML，逐个检查 `diagram-canvas` 的 `data-status="ok"` 及 SVG 实际显示。修改组件时另运行[组件自检](../tests/browser.html)，核对 `body` 的 `data-result="pass"`。未能渲染时明确列为未验证。
+使用项目约定的绘图方式；需要生成 HTML 架构图时，可独立使用 `3DCA-diagram` Skill。DCDAD 不附带渲染器、布局规则、绘图 HTML 样本或组件自检，也不要求安装绘图 Skill。工具不可用时不影响设计、开发及验收，保留文字契约并注明未生成或未核实的图。

@@ -19,9 +19,9 @@ description: 用领域契约驱动软件设计、开发、重构、审查和验�
 | 实现、重构或接手模块 | 用[实现知识](references/module-implementation.md)维护 `implementation.md` 中的入口、机制、理由、约束和影响 |
 | 设计或执行验收 | 用[通用案例与模块验收](references/module-acceptance.md)维护 `acceptance.md`。涉及完整业务或跨模块协作时加读[系统验收](references/system-acceptance.md) |
 | 准备新场景或故障条件 | 先用目标项目已有案例和构造入口。缺少构造说明时，按[场景构造模板](assets/scenario-construction/SKILL.md)绑定实际工具 |
-| 绘制或修改架构图 | 按[绘图规范](references/diagram-standard.md)复用组件并检查渲染 |
+| 使用、引用或审查架构图 | 按[图的使用与引用规范](references/diagram-standard.md)选择图类、语义标记和引用。具体绘制使用独立绘图工具 |
 
-仅做设计、审查、绘图或验收时，限于所请求的工作。审查时给出位置、契约依据、实际差异和影响。只准备场景时，在发起被测操作前停止。
+仅做设计、审查、图的使用与引用或验收时，限于所请求的工作。审查时给出位置、契约依据、实际差异和影响。只准备场景时，在发起被测操作前停止。
 
 ## 执行开发任务
 
